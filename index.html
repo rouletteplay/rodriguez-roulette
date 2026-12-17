@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RODRÍGUEZ ROULETTE | Demo</title>
+<style>
+:root{--bg:#090a0d;--panel:#15171c;--silver:#c9cdd4;--muted:#9298a3;--line:#30343d;--gold:#d7dbe2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#252a33 0,#0b0c10 42%,#07080a 100%);color:#f4f5f7;font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+header{padding:22px 16px;text-align:center;border-bottom:1px solid #333943;background:#090a0dcc}
+.brand{font-size:clamp(25px,5vw,40px);font-weight:900;letter-spacing:4px;color:#e4e7ec;text-shadow:0 0 18px #aeb6c455}
+.sub{color:#aeb4be;letter-spacing:3px;font-size:11px;margin-top:6px}
+main{max-width:1050px;margin:24px auto;padding:0 16px;display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+.panel{background:linear-gradient(145deg,#1a1d23,#101216);border:1px solid #3b414c;border-radius:18px;padding:20px;box-shadow:0 14px 45px #0008}
+h2{margin:0 0 15px;font-size:18px;letter-spacing:1px;color:#e2e5ea}
+.balance{display:flex;justify-content:space-between;align-items:center;background:#0b0d11;border:1px solid #343a44;padding:13px 15px;border-radius:12px;margin-bottom:18px}
+.balance small{color:#aeb4be}.balance strong{font-size:24px;color:#e6e9ee}
+.wheel-wrap{display:flex;justify-content:center;align-items:center;padding:8px 0 18px}
+.wheel{width:min(76vw,340px);aspect-ratio:1;border-radius:50%;border:9px solid #aeb4be;box-shadow:0 0 0 5px #292e36,0 0 35px #aab2c533;display:grid;place-items:center;position:relative;background:conic-gradient(#b9232d 0deg 9.73deg,#111 9.73deg 19.46deg,#b9232d 19.46deg 29.19deg,#111 29.19deg 38.92deg,#b9232d 38.92deg 48.65deg,#111 48.65deg 58.38deg,#b9232d 58.38deg 68.11deg,#111 68.11deg 77.84deg,#b9232d 77.84deg 87.57deg,#111 87.57deg 97.3deg,#b9232d 97.3deg 107.03deg,#111 107.03deg 116.76deg,#b9232d 116.76deg 126.49deg,#111 126.49deg 136.22deg,#b9232d 136.22deg 145.95deg,#111 145.95deg 155.68deg,#b9232d 155.68deg 165.41deg,#111 165.41deg 175.14deg,#b9232d 175.14deg 184.87deg,#111 184.87deg 194.6deg,#b9232d 194.6deg 204.33deg,#111 204.33deg 214.06deg,#b9232d 214.06deg 223.79deg,#111 223.79deg 233.52deg,#b9232d 233.52deg 243.25deg,#111 243.25deg 252.98deg,#b9232d 252.98deg 262.71deg,#111 262.71deg 272.44deg,#b9232d 272.44deg 282.17deg,#111 282.17deg 291.9deg,#b9232d 291.9deg 301.63deg,#111 301.63deg 311.36deg,#b9232d 311.36deg 321.09deg,#111 321.09deg 330.82deg,#b9232d 330.82deg 340.55deg,#111 340.55deg 350.28deg,#087d48 350.28deg 360deg);transition:transform 3.5s cubic-bezier(.12,.72,.12,1)}
+.wheel:after{content:"";position:absolute;width:32%;height:32%;border-radius:50%;background:radial-gradient(circle,#dce0e6,#747d89 60%,#252a32 62%);border:5px solid #252a32;box-shadow:0 0 0 2px #dce0e6}
+.wheel span{position:absolute;top:7px;left:50%;transform:translateX(-50%);font-weight:bold;font-size:13px;color:white;text-shadow:0 1px 3px black}
+.pointer{position:absolute;top:-2px;z-index:2;width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:25px solid #e3e6eb;filter:drop-shadow(0 2px 3px #000)}
+.result{font-size:28px;text-align:center;font-weight:bold;margin:0 0 12px;color:#e4e8ed}.result small{display:block;font-size:12px;color:#aeb4be;font-weight:normal;margin-top:4px}
+.controls{display:grid;gap:12px}.field label{display:block;font-size:12px;color:#aeb4be;margin:0 0 6px}
+select,input{width:100%;background:#090b0f;color:white;border:1px solid #454c58;border-radius:9px;padding:12px;font-size:15px}
+button{width:100%;border:0;border-radius:10px;padding:14px;font-size:15px;font-weight:bold;letter-spacing:1px;cursor:pointer;background:linear-gradient(100deg,#e0e3e8,#929ba8);color:#101216}
+button:disabled{opacity:.45;cursor:not-allowed}
+.note{font-size:11px;line-height:1.5;color:#9da4af;margin-top:14px}
+.history{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.chip{min-width:32px;text-align:center;padding:7px;border-radius:7px;font-weight:bold;background:#171a20;border:1px solid #444}.red{background:#a51e29}.black{background:#08090b}.green{background:#087d48}
+footer{text-align:center;color:#828995;font-size:11px;padding:10px 18px 30px}
+@media(max-width:760px){main{grid-template-columns:1fr}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="brand">RODRÍGUEZ</div><div class="sub">ROULETTE • DEMOSTRACIÓN</div></header>
+<main>
+<section class="panel">
+  <h2>RULETA EUROPEA</h2>
+  <div class="balance"><div><small>CRÉDITOS DE PRUEBA</small><br><strong id="credits">1,000</strong></div><small>Sin dinero real</small></div>
+  <div class="wheel-wrap"><div class="pointer"></div><div class="wheel" id="wheel"><span>0</span></div></div>
+  <div class="result" id="result">¡Lista para jugar!<small>Selecciona una apuesta de prueba.</small></div>
+  <div class="note">Esta versión es únicamente una simulación con créditos ficticios. No acepta depósitos ni realiza pagos.</div>
+</section>
+<section class="panel">
+  <h2>TU APUESTA DE PRUEBA</h2>
+  <div class="controls">
+    <div class="field"><label for="kind">Tipo de apuesta</label><select id="kind"><option value="red">Rojo</option><option value="black">Negro</option><option value="even">Par</option><option value="odd">Impar</option><option value="number">Número exacto</option></select></div>
+    <div class="field" id="numberField" style="display:none"><label for="number">Elige un número (0 al 36)</label><input id="number" type="number" min="0" max="36" value="17"></div>
+    <div class="field"><label for="amount">Créditos de prueba</label><input id="amount" type="number" min="1" max="1000" value="10"></div>
+    <button id="spin">GIRAR RULETA</button>
+  </div>
+  <h2 style="margin-top:24px">ÚLTIMOS RESULTADOS</h2><div class="history" id="history"><span class="note">Todavía no hay resultados.</span></div>
+  <button id="reset" style="margin-top:18px;background:#252a32;color:#e5e8ed;border:1px solid #555e6b">REINICIAR DEMO</button>
+  <div class="note">Las ganancias y pérdidas son solo parte del juego de demostración y se guardan en este navegador.</div>
+</section>
+</main>
+<footer>RODRÍGUEZ ROULETTE — PROTOTIPO GRATUITO DE PRUEBA</footer>
+<script>
+const reds=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
+let credits=1000, history=[];
+const $=id=>document.getElementById(id);
+$('kind').addEventListener('change',()=>{$('numberField').style.display=$('kind').value==='number'?'block':'none'});
+function color(n){return n===0?'green':reds.has(n)?'red':'black'}
+function render(){ $('credits').textContent=credits.toLocaleString('es-PA'); $('history').innerHTML=history.length?history.map(n=>`<span class="chip ${color(n)}">${n}</span>`).join(''):'<span class="note">Todavía no hay resultados.</span>'; }
+$('spin').addEventListener('click',()=>{
+ const kind=$('kind').value, amount=Number($('amount').value), chosen=Number($('number').value);
+ if(!Number.isInteger(amount)||amount<1||amount>credits){$('result').innerHTML='Revisa tu apuesta<small>Usa una cantidad válida de créditos disponibles.</small>';return}
+ if(kind==='number'&&(!Number.isInteger(chosen)||chosen<0||chosen>36)){$('result').innerHTML='Número no válido<small>Elige del 0 al 36.</small>';return}
+ credits-=amount; $('spin').disabled=true;
+ const n=Math.floor(Math.random()*37); history.unshift(n);history=history.slice(0,10);
+ const win=kind==='red'?reds.has(n):kind==='black'?n!==0&&!reds.has(n):kind==='even'?n!==0&&n%2===0:kind==='odd'?n%2===1:n===chosen;
+ const multiplier=kind==='number'?36:2;
+ const payout=win?amount*multiplier:0;
+ setTimeout(()=>{
+  credits+=payout;
+  $('result').innerHTML=`<span style="color:${color(n)==='red'?'#ff6670':color(n)==='green'?'#36d99a':'#e8ebef'}">${n} • ${color(n)==='red'?'ROJO':color(n)==='green'?'VERDE':'NEGRO'}</span><small>${win?'¡Ganaste '+payout+' créditos de prueba!':'No ganaste esta ronda. Prueba otra vez.'}</small>`;
+  $('wheel').style.transform=`rotate(${1440+Math.random()*360}deg)`;
+  render();$('spin').disabled=false;
+ },3500);
+});
+$('reset').addEventListener('click',()=>{credits=1000;history=[];$('result').innerHTML='¡Lista para jugar!<small>Selecciona una apuesta de prueba.</small>';$('wheel').style.transform='rotate(0deg)';render()});
+render();
+</script>
+</body></html>
